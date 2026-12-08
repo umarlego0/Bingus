@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bingus! — Movie & TV Trivia</title>
+<meta name="description" content="Bingus! is a cinema-themed trivia quiz for any movie or TV show — pick a featured title or search for anything." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="nav">
+    <div class="nav__inner">
+      <div class="nav__brand" id="homeLink">
+        <span class="nav__brand-mark">🎬</span>
+        <span class="nav__brand-text">Bingus<span class="nav__brand-bang">!</span></span>
+      </div>
+      <div class="nav__actions">
+        <button class="icon-btn" id="muteToggle" title="Mute sound" aria-label="Toggle sound">
+          <svg id="muteIconOn" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          <svg id="muteIconOff" viewBox="0 0 24 24" width="20" height="20" style="display:none"><path fill="currentColor" d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.42.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.17v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4l-1.88 1.88L12 7.76V4z"/></svg>
+        </button>
+        <button class="btn btn--ghost" id="apiSettingsBtn">API Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ===================== HOME SCREEN ===================== -->
+    <section id="screen-home" class="screen screen--home">
+      <div class="hero">
+        <h1 class="hero__title">What are we quizzing <span class="hero__title-accent">tonight?</span></h1>
+        <p class="hero__sub">Type any movie, show, or season — Bingus builds the quiz on the spot.</p>
+
+        <div class="searchbar" id="searchbar">
+          <svg viewBox="0 0 24 24" width="20" height="20" class="searchbar__icon"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="searchInput" placeholder="Try “Inception”, “Breaking Bad Season 4”, “Chainsaw Man”…" autocomplete="off" />
+          <div class="searchbar__results" id="searchResults" hidden></div>
+        </div>
+
+        <div class="pills" id="genrePills">
+          <button class="pill pill--active" data-genre="all">All</button>
+          <button class="pill" data-genre="movie">Movies</button>
+          <button class="pill" data-genre="series">TV Shows</button>
+          <button class="pill" data-genre="anime">Anime</button>
+          <button class="pill" data-genre="scifi">Sci-Fi</button>
+          <button class="pill" data-genre="action">Action</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Trending &amp; Classics</h2>
+      </div>
+      <div class="grid" id="featuredGrid"><!-- cards injected by app.js --></div>
+    </section>
+
+    <!-- ===================== QUIZ CONFIGURATOR DRAWER ===================== -->
+    <div class="drawer-backdrop" id="configBackdrop" hidden></div>
+    <aside class="drawer" id="configDrawer" hidden aria-hidden="true">
+      <div class="drawer__header">
+        <img id="configPoster" class="drawer__poster" alt="" />
+        <div>
+          <div class="drawer__eyebrow" id="configType">Movie</div>
+          <h3 id="configTitle">Title</h3>
+        </div>
+        <button class="icon-btn drawer__close" id="configClose" aria-label="Close">✕</button>
+      </div>
+
+      <div class="drawer__body">
+        <div class="field" id="seasonField" hidden>
+          <label>Season</label>
+          <div class="chip-row" id="seasonChips"></div>
+        </div>
+
+        <div class="field">
+          <label>Difficulty</label>
+          <div class="chip-row" id="difficultyChips">
+            <button class="chip chip--active" data-diff="casual">Casual Fan</button>
+            <button class="chip" data-diff="cinephile">Cinephile</button>
+            <button class="chip" data-diff="hardcore">Hardcore Lore</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Question count</label>
+          <div class="chip-row" id="countChips">
+            <button class="chip" data-count="5">5</button>
+            <button class="chip chip--active" data-count="10">10</button>
+            <button class="chip" data-count="15">15</button>
+          </div>
+        </div>
+
+        <div class="field field--row">
+          <label for="timerToggle">20s timer per question</label>
+          <label class="switch">
+            <input type="checkbox" id="timerToggle" checked />
+            <span class="switch__track"><span class="switch__thumb"></span></span>
+          </label>
+        </div>
+
+        <p class="drawer__hint" id="configHint"></p>
+      </div>
+
+      <div class="drawer__footer">
+        <button class="btn btn--primary btn--block" id="startQuizBtn">Play Quiz</button>
+      </div>
+    </aside>
+
+    <!-- ===================== GAMEPLAY SCREEN ===================== -->
+    <section id="screen-quiz" class="screen screen--quiz" hidden>
+      <div class="quiz-hud">
+        <img id="hudPoster" class="quiz-hud__poster" alt="" />
+        <div class="quiz-hud__mid">
+          <div class="quiz-hud__title" id="hudTitle">Title</div>
+          <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
+          <div class="quiz-hud__progress-text" id="progressText">Question 1 of 10</div>
+        </div>
+        <div class="quiz-hud__stats">
+          <div class="stat">
+            <div class="stat__value" id="scoreValue">0</div>
+            <div class="stat__label">Score</div>
+          </div>
+          <div class="streak-badge" id="streakBadge" hidden>🔥 <span id="streakValue">2x</span></div>
+        </div>
+      </div>
+
+      <div class="timer-ring" id="timerRing" hidden>
+        <svg viewBox="0 0 48 48"><circle class="timer-ring__bg" cx="24" cy="24" r="21"></circle><circle class="timer-ring__fg" id="timerFg" cx="24" cy="24" r="21"></circle></svg>
+        <span id="timerText">20</span>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="question-card__text" id="questionText">Question text goes here</div>
+        <div class="answers" id="answersWrap">
+          <!-- buttons injected -->
+        </div>
+        <div class="feedback" id="feedback" hidden>
+          <p id="feedbackFact"></p>
+          <button class="btn btn--primary" id="nextBtn">Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS SCREEN ===================== -->
+    <section id="screen-results" class="screen screen--results" hidden>
+      <div class="results-card">
+        <div class="results-card__rank" id="rankTitle">Script Supervisor</div>
+        <div class="results-card__score" id="finalScoreValue">0</div>
+        <div class="results-card__score-label">points</div>
+
+        <div class="results-stats">
+          <div class="results-stat">
+            <div class="results-stat__value" id="accuracyValue">0%</div>
+            <div class="results-stat__label">Accuracy</div>
+          </div>
+          <div class="results-stat">
+            <div class="results-stat__value" id="streakMaxValue">0</div>
+            <div class="results-stat__label">Longest streak</div>
+          </div>
+          <div class="results-stat">
+            <div class="results-stat__value" id="correctValue">0/0</div>
+            <div class="results-stat__label">Correct</div>
+          </div>
+        </div>
+
+        <div class="accordion" id="reviewAccordion"><!-- injected --></div>
+
+        <div class="results-actions">
+          <button class="btn btn--ghost" id="playAnotherBtn">Play Another Season/Movie</button>
+          <button class="btn btn--ghost" id="retryBtn">Retry This Quiz</button>
+          <button class="btn btn--primary" id="shareBtn">Copy Shareable Result</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== API SETTINGS MODAL ===================== -->
+  <div class="modal-backdrop" id="apiModalBackdrop" hidden></div>
+  <div class="modal" id="apiModal" hidden role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h3>API Settings</h3>
+      <button class="icon-btn" id="apiModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <p class="modal__note">Keys are stored only in this browser (<code>localStorage</code>) — never sent to any server Bingus controls, and never committed to git.</p>
+      <div class="field">
+        <label for="tmdbKeyInput">TMDB API Key (optional)</label>
+        <input type="text" id="tmdbKeyInput" placeholder="Paste your TMDB v3 API key" />
+        <p class="field__hint">Enables real posters, cast, and metadata for any searched title. Get one free at themoviedb.org.</p>
+      </div>
+      <div class="field">
+        <label for="llmKeyInput">LLM API Key (optional)</label>
+        <input type="text" id="llmKeyInput" placeholder="Paste an OpenAI / Anthropic / Gemini-compatible key" />
+        <p class="field__hint">Generates deeper, plot-specific questions. Without this, Bingus procedurally builds trivia from TMDB metadata instead.</p>
+      </div>
+      <div class="field">
+        <label for="llmEndpointInput">LLM Endpoint (optional)</label>
+        <input type="text" id="llmEndpointInput" placeholder="https://api.openai.com/v1/chat/completions" />
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" id="apiModalClear">Clear Keys</button>
+      <button class="btn btn--primary" id="apiModalSave">Save</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/quizEngine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

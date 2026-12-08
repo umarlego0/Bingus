@@ -1,0 +1,248 @@
+[
+  {
+    "id": "inception",
+    "title": "Inception",
+    "year": 2010,
+    "type": "movie",
+    "genres": ["scifi", "action"],
+    "poster": "https://placehold.co/500x750/14121f/c4a7ff?text=Inception",
+    "director": "Christopher Nolan",
+    "tagline": "Your mind is the scene of the crime.",
+    "questions": [
+      { "q": "What is the profession of Leonardo DiCaprio's character, Cobb?", "options": ["A dream extractor who steals secrets from the subconscious", "A police detective", "A neurosurgeon", "A museum curator"], "answer": 0, "fact": "Cobb specializes in 'extraction' — infiltrating people's dreams to steal corporate secrets." },
+      { "q": "What object does Cobb use as his personal totem?", "options": ["A chess piece", "A spinning top", "A pocket watch", "A deck of cards"], "answer": 1, "fact": "Cobb's totem, a small spinning top, helps him tell whether he's in a dream or reality." },
+      { "q": "What is the term for a dream within a dream within a dream, as used in the film?", "options": ["Limbo", "Layering", "A multi-level dive", "Nesting"], "answer": 2, "fact": "The team dives through several nested dream levels to plant an idea deep in the target's mind." },
+      { "q": "Who directed Inception?", "options": ["Denis Villeneuve", "Christopher Nolan", "David Fincher", "Ridley Scott"], "answer": 1, "fact": "Christopher Nolan wrote and directed Inception, reportedly developing the idea for nearly a decade." },
+      { "q": "What is the name of the deepest, most unstable dream state mentioned in the film?", "options": ["The Void", "Limbo", "The Abyss", "Stasis"], "answer": 1, "fact": "Limbo is an unconstructed dream space where a mind can become trapped for what feels like a lifetime." },
+      { "q": "Which actress plays Ariadne, the architecture student recruited to design the dream mazes?", "options": ["Marion Cotillard", "Ellen Page", "Emily Blunt", "Elizabeth Debicki"], "answer": 1, "fact": "Ellen Page (now Elliot Page) plays Ariadne, who joins Cobb's team to build the dream worlds." },
+      { "q": "In what year was Inception released?", "options": ["2008", "2009", "2010", "2012"], "answer": 2, "fact": "Inception premiered in July 2010 and became one of the year's biggest box-office hits." },
+      { "q": "What is the name of the target whose mind the team is hired to infiltrate with an idea?", "options": ["Robert Fischer", "Peter Saito", "Arthur Levine", "Maurice Fischer"], "answer": 0, "fact": "The team is hired to plant an idea in heir Robert Fischer's mind to break up his father's company." }
+    ]
+  },
+  {
+    "id": "dark-knight",
+    "title": "The Dark Knight",
+    "year": 2008,
+    "type": "movie",
+    "genres": ["action"],
+    "poster": "https://placehold.co/500x750/121212/f2c94c?text=Dark+Knight",
+    "director": "Christopher Nolan",
+    "tagline": "Why so serious?",
+    "questions": [
+      { "q": "Who plays the Joker in The Dark Knight?", "options": ["Jared Leto", "Joaquin Phoenix", "Heath Ledger", "Jack Nicholson"], "answer": 2, "fact": "Heath Ledger's performance earned a posthumous Academy Award for Best Supporting Actor." },
+      { "q": "What is the name of Gotham's district attorney who becomes Two-Face?", "options": ["Harvey Dent", "James Gordon", "Carl Finch", "Bruce Elliot"], "answer": 0, "fact": "Harvey Dent, once Gotham's crusading DA, is disfigured and turns into the villain Two-Face." },
+      { "q": "What company does Bruce Wayne run in the film?", "options": ["Stark Industries", "LexCorp", "Wayne Enterprises", "Oscorp"], "answer": 2, "fact": "Bruce Wayne is the billionaire head of Wayne Enterprises, which secretly funds his crime-fighting gear." },
+      { "q": "Who directed The Dark Knight?", "options": ["Tim Burton", "Zack Snyder", "Christopher Nolan", "Matt Reeves"], "answer": 2, "fact": "Christopher Nolan directed this second film in his Batman trilogy." },
+      { "q": "What is the name of Gotham's police commissioner in the film?", "options": ["Gordon", "Loeb", "Bullock", "Stevens"], "answer": 0, "fact": "Commissioner Gordon, played by Gary Oldman, is one of Batman's closest allies on the force." },
+      { "q": "What vehicle does Batman use that debuts partway through the film?", "options": ["The Batwing", "The Bat-Pod motorcycle", "The Tumbler Mark II", "The Batboat"], "answer": 1, "fact": "When the Tumbler is destroyed, Batman escapes using the sleek Bat-Pod motorcycle hidden inside it." },
+      { "q": "In what year was The Dark Knight released?", "options": ["2005", "2006", "2008", "2010"], "answer": 2, "fact": "The Dark Knight was released in the summer of 2008 and became a critical and commercial phenomenon." },
+      { "q": "Who plays Bruce Wayne's love interest, Rachel Dawes, in this film?", "options": ["Katie Holmes", "Maggie Gyllenhaal", "Anne Hathaway", "Zoe Kravitz"], "answer": 1, "fact": "Maggie Gyllenhaal took over the role of Rachel Dawes, originally played by Katie Holmes in Batman Begins." }
+    ]
+  },
+  {
+    "id": "breaking-bad",
+    "title": "Breaking Bad",
+    "year": 2008,
+    "type": "series",
+    "genres": ["action"],
+    "poster": "https://placehold.co/500x750/1b1b14/8bc34a?text=Breaking+Bad",
+    "director": "Vince Gilligan",
+    "tagline": "Chemistry is the study of change.",
+    "seasons": 5,
+    "questions": [
+      { "q": "What is the profession of Walter White before he starts cooking meth?", "options": ["Chemistry teacher", "Pharmacist", "Lab technician at a hospital", "Engineer"], "answer": 0, "fact": "Walter White is a struggling high school chemistry teacher when the series begins." },
+      { "q": "What is the street name Walter White adopts as his criminal alter ego?", "options": ["Heisenberg", "The Cook", "Mr. White", "El Maestro"], "answer": 0, "fact": "Walter adopts the alias 'Heisenberg,' a nod to the physicist known for the uncertainty principle." },
+      { "q": "What is the name of Walter's former student turned criminal partner?", "options": ["Jesse Pinkman", "Badger", "Skinny Pete", "Combo"], "answer": 0, "fact": "Jesse Pinkman, a former student of Walter's, becomes his partner in the meth business." },
+      { "q": "Who created Breaking Bad?", "options": ["Vince Gilligan", "David Chase", "Matthew Weiner", "David Simon"], "answer": 0, "fact": "Vince Gilligan created the series, which ran from 2008 to 2013." },
+      { "q": "What is the name of Walter's brother-in-law, a DEA agent?", "options": ["Hank Schrader", "Gale Boetticher", "Ted Beneke", "Gus Fring"], "answer": 0, "fact": "Hank Schrader, married to Walter's sister-in-law Marie, works for the DEA and hunts the elusive Heisenberg." },
+      { "q": "What distinctive color is Walter and Jesse's meth known for?", "options": ["Bright blue", "Deep red", "Pale yellow", "Jet black"], "answer": 0, "fact": "The product's unusually pure blue color becomes its signature and a clue to its origin." },
+      { "q": "What is the name of the fried chicken restaurant owner who runs a drug empire?", "options": ["Gus Fring", "Tuco Salamanca", "Lydia Rodarte-Quayle", "Saul Goodman"], "answer": 0, "fact": "Gus Fring uses his restaurant chain, Los Pollos Hermanos, as a front for a sophisticated drug operation." },
+      { "q": "Who plays the sleazy lawyer Saul Goodman?", "options": ["Bryan Cranston", "Bob Odenkirk", "Aaron Paul", "Dean Norris"], "answer": 1, "fact": "Bob Odenkirk's role as Saul Goodman proved so popular it spawned the spin-off Better Call Saul." }
+    ]
+  },
+  {
+    "id": "stranger-things",
+    "title": "Stranger Things",
+    "year": 2016,
+    "type": "series",
+    "genres": ["scifi"],
+    "poster": "https://placehold.co/500x750/120d1a/ff3b3b?text=Stranger+Things",
+    "director": "The Duffer Brothers",
+    "tagline": "Friends don't lie.",
+    "seasons": 4,
+    "questions": [
+      { "q": "In which fictional town is Stranger Things set?", "options": ["Hawkins, Indiana", "Derry, Maine", "Castle Rock, Maine", "Riverdale"], "answer": 0, "fact": "The series is set in the small fictional town of Hawkins, Indiana, in the 1980s." },
+      { "q": "What is the name of the alternate dimension that mirrors the real world?", "options": ["The Upside Down", "The Nether", "The Void", "The Other Side"], "answer": 0, "fact": "The Upside Down is a dark, decaying mirror dimension connected to Hawkins." },
+      { "q": "What nickname is given to the girl with psychokinetic powers?", "options": ["Eleven", "Nancy", "Max", "Robin"], "answer": 0, "fact": "Eleven, named for the number tattooed on her arm, escapes a secretive lab and befriends a group of boys." },
+      { "q": "Who created Stranger Things?", "options": ["The Duffer Brothers", "J.J. Abrams", "Jordan Peele", "The Russo Brothers"], "answer": 0, "fact": "Matt and Ross Duffer, known as the Duffer Brothers, created and largely wrote and directed the series." },
+      { "q": "What snack food does Eleven develop a fondness for?", "options": ["Eggo waffles", "Pop-Tarts", "Twinkies", "Cheetos"], "answer": 0, "fact": "Eleven quickly becomes attached to Eggo waffles after Mike hides her in his basement." },
+      { "q": "What is the name of the monster that first terrorizes Hawkins in season 1?", "options": ["The Demogorgon", "The Mind Flayer", "The Demodog", "Vecna"], "answer": 0, "fact": "The boys nickname the creature 'the Demogorgon' after a monster from their tabletop game." },
+      { "q": "What government facility is central to the show's conspiracy?", "options": ["Hawkins National Laboratory", "Area 51", "Fort Raven", "Site 19"], "answer": 0, "fact": "Hawkins National Laboratory is where Eleven was raised and experimented on as part of a secret program." },
+      { "q": "What is the name of the new villain introduced in season 4 who lives in the Upside Down?", "options": ["Vecna", "Billy", "The Mind Flayer", "Demobat"], "answer": 0, "fact": "Vecna, a disfigured former human, emerges as the season 4 antagonist hunting Hawkins teenagers." }
+    ]
+  },
+  {
+    "id": "matrix",
+    "title": "The Matrix",
+    "year": 1999,
+    "type": "movie",
+    "genres": ["scifi", "action"],
+    "poster": "https://placehold.co/500x750/0a1f0a/39ff14?text=The+Matrix",
+    "director": "The Wachowskis",
+    "tagline": "Free your mind.",
+    "questions": [
+      { "q": "What is the real name of the hacker known as Neo?", "options": ["Thomas Anderson", "John Smith", "Andrew Thomas", "Michael Reeves"], "answer": 0, "fact": "Neo's given name is Thomas Anderson, a software programmer by day." },
+      { "q": "Which pill does Morpheus offer Neo to show him the truth?", "options": ["The red pill", "The blue pill", "The green pill", "The clear pill"], "answer": 0, "fact": "Morpheus offers Neo the red pill to let him see reality, and the blue pill to forget everything." },
+      { "q": "Who directed The Matrix?", "options": ["The Wachowskis", "James Cameron", "Michael Bay", "Ridley Scott"], "answer": 0, "fact": "Lana and Lilly Wachowski wrote and directed the groundbreaking 1999 film." },
+      { "q": "What is the simulated reality that humans are trapped in called?", "options": ["The Matrix", "The Grid", "The Source", "The Construct"], "answer": 0, "fact": "The Matrix is a vast simulated reality generated by machines to pacify humanity." },
+      { "q": "What is the name of the hovercraft captained by Morpheus?", "options": ["The Nebuchadnezzar", "The Logos", "The Mjolnir", "The Hammer"], "answer": 0, "fact": "Morpheus commands the Nebuchadnezzar, a hovercraft that searches the real world for 'the One.'" },
+      { "q": "Who plays the villainous Agent Smith?", "options": ["Hugo Weaving", "Laurence Fishburne", "Joe Pantoliano", "Gloria Foster"], "answer": 0, "fact": "Hugo Weaving plays Agent Smith, a relentless sentient program policing the Matrix." },
+      { "q": "In what year was The Matrix released?", "options": ["1997", "1999", "2001", "2003"], "answer": 1, "fact": "The Matrix premiered in 1999 and revolutionized visual effects with its 'bullet time' technique." },
+      { "q": "Who plays Trinity?", "options": ["Carrie-Anne Moss", "Jada Pinkett Smith", "Monica Bellucci", "Jennifer Connelly"], "answer": 0, "fact": "Carrie-Anne Moss plays Trinity, a skilled fighter and one of Neo's closest allies." }
+    ]
+  },
+  {
+    "id": "parasite",
+    "title": "Parasite",
+    "year": 2019,
+    "type": "movie",
+    "genres": ["drama"],
+    "poster": "https://placehold.co/500x750/1a1a1a/e0b84c?text=Parasite",
+    "director": "Bong Joon-ho",
+    "tagline": "Act like you own the place.",
+    "questions": [
+      { "q": "What is the surname of the poor family at the center of the story?", "options": ["Kim", "Park", "Lee", "Choi"], "answer": 0, "fact": "The Kim family slowly infiltrates the wealthy Park household by posing as unrelated skilled workers." },
+      { "q": "What is the surname of the wealthy family the Kims infiltrate?", "options": ["Park", "Kim", "Moon", "Jung"], "answer": 0, "fact": "The Park family lives in a striking architect-designed home that becomes the film's central setting." },
+      { "q": "Who directed Parasite?", "options": ["Bong Joon-ho", "Park Chan-wook", "Lee Chang-dong", "Kim Jee-woon"], "answer": 0, "fact": "Bong Joon-ho directed and co-wrote Parasite, which won the Palme d'Or at Cannes." },
+      { "q": "What hidden feature of the Park house becomes crucial to the plot?", "options": ["A secret underground bunker", "A hidden safe", "A rooftop garden", "A secret elevator"], "answer": 0, "fact": "A hidden bunker beneath the house, built by the home's original architect, conceals a secret that upends the story." },
+      { "q": "What did Parasite win at the 92nd Academy Awards?", "options": ["Best Picture", "Best Visual Effects only", "Best Animated Feature", "No awards"], "answer": 0, "fact": "Parasite made history as the first non-English-language film to win the Academy Award for Best Picture." },
+      { "q": "What job does the Kim son, Ki-woo, take in the Park household?", "options": ["English tutor", "Chauffeur", "Gardener", "Chef"], "answer": 0, "fact": "Ki-woo poses as a university student to become the English tutor for the Parks' daughter." },
+      { "q": "What snack food is prominently prepared in a famous late-night scene?", "options": ["Ram-don (a jjapaguri noodle dish)", "Kimchi stew", "Fried chicken", "Dumplings"], "answer": 0, "fact": "A hastily prepared noodle dish, nicknamed 'ram-don' in the English subtitles, becomes a memorable scene." },
+      { "q": "In what country is Parasite set?", "options": ["South Korea", "Japan", "China", "Taiwan"], "answer": 0, "fact": "Parasite is set in Seoul, South Korea, contrasting the Kims' cramped semi-basement with the Parks' hillside mansion." }
+    ]
+  },
+  {
+    "id": "chainsaw-man",
+    "title": "Chainsaw Man",
+    "year": 2022,
+    "type": "series",
+    "genres": ["anime"],
+    "poster": "https://placehold.co/500x750/1a0a0a/ff5c2b?text=Chainsaw+Man",
+    "director": "Ryu Nakayama",
+    "tagline": "A devil hunter with a chainsaw heart.",
+    "seasons": 1,
+    "questions": [
+      { "q": "What is the name of the protagonist who merges with a devil?", "options": ["Denji", "Aki", "Power", "Kishibe"], "answer": 0, "fact": "Denji, a poor young devil hunter, merges with his pet devil Pochita to become Chainsaw Man." },
+      { "q": "What is the name of Denji's chainsaw devil companion before they merge?", "options": ["Pochita", "Beam", "Angel", "Reze"], "answer": 0, "fact": "Pochita is the small chainsaw devil Denji rescued as a child, who later fuses with him." },
+      { "q": "What organization does Denji join as a devil hunter?", "options": ["Public Safety Devil Hunters", "The Hunter Association", "Devil Control Bureau", "The Tokyo Guild"], "answer": 0, "fact": "Denji becomes a member of Public Safety, a government agency that hunts dangerous devils." },
+      { "q": "What is the name of the blood fiend who becomes Denji's partner?", "options": ["Power", "Makima", "Himeno", "Kobeni"], "answer": 0, "fact": "Power, a fiend born from the Blood Devil, is paired with Denji as an eccentric and chaotic teammate." },
+      { "q": "Who manages and oversees Denji's devil-hunting team?", "options": ["Makima", "Aki Hayakawa", "Kishibe", "Quanxi"], "answer": 0, "fact": "Makima is Denji's enigmatic superior who recruits and closely controls him throughout the series." },
+      { "q": "Who wrote the original Chainsaw Man manga?", "options": ["Tatsuki Fujimoto", "Eiichiro Oda", "Gege Akutami", "Koyoharu Gotouge"], "answer": 0, "fact": "Tatsuki Fujimoto created the Chainsaw Man manga, which the anime adapts." },
+      { "q": "What studio produced the Chainsaw Man anime adaptation?", "options": ["MAPPA", "Wit Studio", "Ufotable", "Bones"], "answer": 0, "fact": "MAPPA, known for other hit anime adaptations, produced the Chainsaw Man anime." },
+      { "q": "What simple pleasures does Denji dream about at the start of the series?", "options": ["Eating bread with jam and living comfortably", "Becoming a hero", "Getting revenge on devils", "Traveling the world"], "answer": 0, "fact": "Before becoming Chainsaw Man, Denji's modest dream was simply to eat good food and live without debt." }
+    ]
+  },
+  {
+    "id": "attack-on-titan",
+    "title": "Attack on Titan",
+    "year": 2013,
+    "type": "series",
+    "genres": ["anime", "action"],
+    "poster": "https://placehold.co/500x750/14100d/d94f3d?text=Attack+on+Titan",
+    "director": "Tetsuro Araki",
+    "tagline": "Dedicate your hearts.",
+    "seasons": 4,
+    "questions": [
+      { "q": "What are the giant humanoid creatures that threaten humanity called?", "options": ["Titans", "Golems", "Colossals", "Kaiju"], "answer": 0, "fact": "Titans are massive humanoid beings that devour humans, forcing survivors behind giant walls." },
+      { "q": "What is the name of the protagonist who vows to destroy all Titans?", "options": ["Eren Yeager", "Armin Arlert", "Jean Kirstein", "Reiner Braun"], "answer": 0, "fact": "Eren Yeager witnesses his mother's death and swears to exterminate every Titan." },
+      { "q": "What organization do the main characters join to fight Titans outside the walls?", "options": ["The Survey Corps", "The Military Police", "The Garrison", "The Order"], "answer": 0, "fact": "The Survey Corps, or Scout Regiment, ventures beyond the walls to research and battle Titans." },
+      { "q": "Who created the original Attack on Titan manga?", "options": ["Hajime Isayama", "Tatsuki Fujimoto", "Kentaro Miura", "Hiromu Arakawa"], "answer": 0, "fact": "Hajime Isayama wrote and illustrated the manga that the anime is based on." },
+      { "q": "What equipment allows soldiers to maneuver quickly around Titans?", "options": ["Omni-directional Mobility Gear", "Jet boots", "Grapple cannons", "Wing packs"], "answer": 0, "fact": "The 3D Maneuver Gear, also called Omni-directional Mobility Gear, uses gas-powered cables to let soldiers fly between buildings and strike Titans' weak points." },
+      { "q": "What is the name of Eren's childhood friend who becomes a top strategist?", "options": ["Armin Arlert", "Jean Kirstein", "Connie Springer", "Marco Bott"], "answer": 0, "fact": "Armin Arlert, Eren's intelligent and gentle friend, grows into one of the series' key tacticians." },
+      { "q": "What studio animated Attack on Titan?", "options": ["Wit Studio / MAPPA", "Madhouse", "Kyoto Animation", "Bones"], "answer": 0, "fact": "Wit Studio produced the earlier seasons before production moved to MAPPA for the final season." },
+      { "q": "What do the walls protecting humanity's last cities get named after?", "options": ["Maria, Rose, and Sina", "Alpha, Beta, Gamma", "North, South, East", "Iron, Stone, Bronze"], "answer": 0, "fact": "The three concentric walls are named Wall Maria, Wall Rose, and Wall Sina." }
+    ]
+  },
+  {
+    "id": "interstellar",
+    "title": "Interstellar",
+    "year": 2014,
+    "type": "movie",
+    "genres": ["scifi"],
+    "poster": "https://placehold.co/500x750/0a0a14/8ecae6?text=Interstellar",
+    "director": "Christopher Nolan",
+    "tagline": "Mankind was born on Earth. It was never meant to die here.",
+    "questions": [
+      { "q": "What is the profession of Cooper, the film's protagonist?", "options": ["A former NASA pilot turned farmer", "An astrophysicist", "A geologist", "A military general"], "answer": 0, "fact": "Cooper is a former NASA pilot forced into farming as Earth's crops fail." },
+      { "q": "What phenomenon does the crew travel through to reach a distant galaxy?", "options": ["A wormhole near Saturn", "A black hole", "A solar flare", "A comet trail"], "answer": 0, "fact": "A mysterious wormhole appears near Saturn, allowing humans to reach a distant galaxy in search of new worlds." },
+      { "q": "Who directed Interstellar?", "options": ["Christopher Nolan", "Denis Villeneuve", "Ridley Scott", "Alfonso Cuaron"], "answer": 0, "fact": "Christopher Nolan directed Interstellar, drawing on the work of physicist Kip Thorne for its science." },
+      { "q": "What is the name of Cooper's daughter, who becomes central to the story?", "options": ["Murphy (Murph)", "Amelia", "Jessica", "Sarah"], "answer": 0, "fact": "Murph, Cooper's daughter, grows up to become a scientist racing to solve the equation that could save humanity." },
+      { "q": "What is the name of the boxy, witty robot that assists the crew?", "options": ["TARS", "HAL", "KITT", "BB-8"], "answer": 0, "fact": "TARS is a monolithic, reprogrammable robot with adjustable humor and honesty settings." },
+      { "q": "Who plays Dr. Amelia Brand, Cooper's fellow astronaut?", "options": ["Anne Hathaway", "Jessica Chastain", "Mackenzie Foy", "Ellen Burstyn"], "answer": 0, "fact": "Anne Hathaway plays Dr. Brand, a scientist who joins Cooper on the mission to find a habitable planet." },
+      { "q": "In what year was Interstellar released?", "options": ["2012", "2014", "2016", "2018"], "answer": 1, "fact": "Interstellar was released in November 2014." },
+      { "q": "What severe environmental crisis threatens Earth in the film?", "options": ["Crop blight and dust storms", "Global flooding", "Nuclear winter", "A new ice age"], "answer": 0, "fact": "A crop-killing blight and massive dust storms are slowly making Earth uninhabitable." }
+    ]
+  },
+  {
+    "id": "game-of-thrones",
+    "title": "Game of Thrones",
+    "year": 2011,
+    "type": "series",
+    "genres": ["drama", "action"],
+    "poster": "https://placehold.co/500x750/14120d/c9a24b?text=Game+of+Thrones",
+    "director": "David Benioff & D.B. Weiss",
+    "tagline": "Winter is coming.",
+    "seasons": 8,
+    "questions": [
+      { "q": "What is the name of the noble family that rules the North?", "options": ["Stark", "Lannister", "Baratheon", "Targaryen"], "answer": 0, "fact": "House Stark rules the North from their ancestral seat of Winterfell." },
+      { "q": "What creatures threaten the realm from beyond the Wall?", "options": ["White Walkers", "Dothraki", "Wildlings", "Children of the Forest"], "answer": 0, "fact": "The White Walkers are an ancient, icy threat that reawakens in the far north." },
+      { "q": "What is the name of the exiled princess who hatches dragon eggs?", "options": ["Daenerys Targaryen", "Cersei Lannister", "Margaery Tyrell", "Sansa Stark"], "answer": 0, "fact": "Daenerys Targaryen hatches three dragon eggs in fire, becoming known as the Mother of Dragons." },
+      { "q": "What show is Game of Thrones based on?", "options": ["George R.R. Martin's 'A Song of Ice and Fire' novels", "A comic book series", "A video game", "An original screenplay"], "answer": 0, "fact": "The series adapts George R.R. Martin's fantasy novel series 'A Song of Ice and Fire.'" },
+      { "q": "What is the capital city where the Iron Throne sits?", "options": ["King's Landing", "Winterfell", "Casterly Rock", "Dorne"], "answer": 0, "fact": "King's Landing is the seat of the Iron Throne and the center of political power in Westeros." },
+      { "q": "What nomadic warrior people does Daenerys initially marry into?", "options": ["The Dothraki", "The Unsullied", "The Ironborn", "The Wildlings"], "answer": 0, "fact": "Daenerys marries Khal Drogo, leader of the horse-riding Dothraki." },
+      { "q": "Who plays Tyrion Lannister?", "options": ["Peter Dinklage", "Nikolaj Coster-Waldau", "Kit Harington", "Iain Glen"], "answer": 0, "fact": "Peter Dinklage's sharp-witted portrayal of Tyrion Lannister earned him multiple Emmy awards." },
+      { "q": "How many seasons did Game of Thrones run for?", "options": ["6", "8", "10", "7"], "answer": 1, "fact": "Game of Thrones aired for eight seasons between 2011 and 2019." }
+    ]
+  },
+  {
+    "id": "fury-road",
+    "title": "Mad Max: Fury Road",
+    "year": 2015,
+    "type": "movie",
+    "genres": ["action"],
+    "poster": "https://placehold.co/500x750/1a0f08/ff8c3b?text=Fury+Road",
+    "director": "George Miller",
+    "tagline": "What a lovely day.",
+    "questions": [
+      { "q": "Who plays Max Rockatansky in Fury Road?", "options": ["Tom Hardy", "Mel Gibson", "Chris Hemsworth", "Charlie Hunnam"], "answer": 0, "fact": "Tom Hardy took over the role of Max from Mel Gibson, who originated it in earlier films." },
+      { "q": "Who plays Imperator Furiosa?", "options": ["Charlize Theron", "Rosie Huntington-Whiteley", "Zoe Kravitz", "Riley Keough"], "answer": 0, "fact": "Charlize Theron's Imperator Furiosa drives much of the film's action as she flees a tyrant with his captives." },
+      { "q": "Who directed Mad Max: Fury Road?", "options": ["George Miller", "James Wan", "Zack Snyder", "David Fincher"], "answer": 0, "fact": "George Miller, who created the original Mad Max trilogy, returned to direct Fury Road decades later." },
+      { "q": "What is the name of the tyrannical warlord Furiosa flees from?", "options": ["Immortan Joe", "Lord Humungus", "The Toecutter", "King Kull"], "answer": 0, "fact": "Immortan Joe rules the Citadel and its water supply, treating women as property until Furiosa frees them." },
+      { "q": "What is the main vehicle Furiosa drives throughout the chase?", "options": ["The War Rig", "The Gigahorse", "The Doof Wagon", "The Nux Car"], "answer": 0, "fact": "Furiosa commands the heavily armored War Rig, a massive tanker truck, through the desert chase." },
+      { "q": "In what year was Fury Road released?", "options": ["2013", "2015", "2017", "2019"], "answer": 1, "fact": "Mad Max: Fury Road was released in 2015, decades after the original trilogy." },
+      { "q": "What instrument does the character 'the Doof Warrior' play atop a speaker truck?", "options": ["A flame-throwing electric guitar", "Drums", "A trumpet", "A violin"], "answer": 0, "fact": "The Doof Warrior performs on a guitar rigged to shoot flames, providing a literal soundtrack to the chase." },
+      { "q": "How many Academy Awards did Fury Road win?", "options": ["6", "0", "2", "10"], "answer": 0, "fact": "Fury Road won six Academy Awards, mostly in technical categories like editing and production design." }
+    ]
+  },
+  {
+    "id": "the-office",
+    "title": "The Office",
+    "year": 2005,
+    "type": "series",
+    "genres": ["drama"],
+    "poster": "https://placehold.co/500x750/14140f/f2c14e?text=The+Office",
+    "director": "Greg Daniels",
+    "tagline": "That's what she said.",
+    "seasons": 9,
+    "questions": [
+      { "q": "In what fictional paper company does The Office take place?", "options": ["Dunder Mifflin", "Sabre", "Vance Refrigeration", "Prince Family Paper"], "answer": 0, "fact": "The series is set at the Scranton branch of the Dunder Mifflin paper company." },
+      { "q": "Who plays the regional manager Michael Scott?", "options": ["Steve Carell", "Ed Helms", "Rainn Wilson", "John Krasinski"], "answer": 0, "fact": "Steve Carell starred as Michael Scott for the show's first seven seasons." },
+      { "q": "What is the name of the uptight assistant to the regional manager obsessed with rules?", "options": ["Dwight Schrute", "Andy Bernard", "Kevin Malone", "Creed Bratton"], "answer": 0, "fact": "Dwight Schrute, a beet farmer and Assistant to the Regional Manager, enforces rules with fanatic zeal." },
+      { "q": "What US version is The Office adapted from?", "options": ["A British series created by Ricky Gervais and Stephen Merchant", "A French sitcom", "An original American concept", "A stage play"], "answer": 0, "fact": "The American Office is an adaptation of the British mockumentary series of the same name." },
+      { "q": "What is the name of the receptionist who has a long will-they-won't-they with Jim Halpert?", "options": ["Pam Beesly", "Angela Martin", "Kelly Kapoor", "Erin Hannon"], "answer": 0, "fact": "Pam Beesly, the branch receptionist, shares a slow-burn romance with salesman Jim Halpert." },
+      { "q": "Who created the American adaptation of The Office?", "options": ["Greg Daniels", "Mike Schur", "Larry David", "Chuck Lorre"], "answer": 0, "fact": "Greg Daniels adapted the British format for American television, debuting the show in 2005." },
+      { "q": "What format does the show use to tell its story, featuring characters speaking directly to camera?", "options": ["Mockumentary", "Anthology", "Live studio audience", "Animated sitcom"], "answer": 0, "fact": "The Office is shot in mockumentary style, with a fictional film crew capturing the office and cast interviews." },
+      { "q": "What is the name of Jim's prank-loving best friend and fellow salesman?", "options": ["Dwight Schrute", "Oscar Martinez", "Darryl Philbin", "Stanley Hudson"], "answer": 0, "fact": "Jim and Dwight share one of the show's most famous rivalries, full of elaborate pranks." }
+    ]
+  }
+]
