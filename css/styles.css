@@ -487,6 +487,44 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; color: var(
 .toast--show { opacity: 1; animation: toast-pop 0.2s ease; }
 @keyframes toast-pop { from { transform: translateX(-50%) translateY(8px); } to { transform: translateX(-50%) translateY(0); } }
 
+/* ---------- poster fallback — shown via onerror when a poster <img> fails ---------- */
+.poster-fallback {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: repeating-linear-gradient(45deg, var(--bg-void), var(--bg-void) 7px, #FFF3E8 7px, #FFF3E8 14px);
+  border: 2px dashed var(--line-strong);
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  text-align: center;
+  padding: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.poster-fallback[hidden] { display: none !important; }
+.poster-fallback__icon { font-size: 20px; line-height: 1; }
+.poster-fallback__title {
+  font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--ink-1);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* featured-grid card — fills the whole poster frame (parent clips + rounds it) */
+.poster-fallback--card { position: absolute; inset: 0; border: none; border-radius: 0; }
+.poster-fallback--card .poster-fallback__icon { font-size: 34px; }
+.poster-fallback--card .poster-fallback__title { font-size: 13px; -webkit-line-clamp: 4; padding: 0 12px; }
+
+/* search-result thumbnail — small, icon only (full title available via tooltip) */
+.poster-fallback--thumb { width: 34px; height: 50px; border-radius: 8px; padding: 2px; }
+.poster-fallback--thumb .poster-fallback__icon { font-size: 14px; }
+
+/* configurator drawer poster */
+.poster-fallback--drawer { width: 56px; height: 84px; border-radius: 10px; }
+.poster-fallback--drawer .poster-fallback__icon { font-size: 20px; }
+.poster-fallback--drawer .poster-fallback__title { font-size: 9px; -webkit-line-clamp: 3; }
+
+/* quiz HUD poster */
+.poster-fallback--hud { width: 48px; height: 68px; border-radius: 10px; }
+.poster-fallback--hud .poster-fallback__icon { font-size: 18px; }
+.poster-fallback--hud .poster-fallback__title { font-size: 8.5px; -webkit-line-clamp: 3; }
+
 [hidden] { display: none !important; }
 
 @media (max-width: 640px) {
