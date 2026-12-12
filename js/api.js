@@ -17,12 +17,13 @@ const BingusAPI = (() => {
   // into the in-app "API Settings" modal, which writes to localStorage and
   // always takes priority over the hardcoded values below. Never commit a
   // real key here if this repo is public; use the modal instead.
-const CONFIG = {
-  tmdbKey: "043158ccdae1dabf2b8b307c8ddec0c9",
-  llmKey: "",
-  llmEndpoint: "https://api.openai.com/v1/chat/completions",
-  llmModel: "gpt-4o-mini"
-};
+  const CONFIG = {
+    TMDB_API_KEY: "",              // e.g. "a1b2c3d4e5f6..."
+    TMDB_BASE_URL: "https://api.themoviedb.org/3",
+    TMDB_IMAGE_BASE: "https://image.tmdb.org/t/p/w500",
+    LLM_API_KEY: "",
+    LLM_ENDPOINT: "https://api.openai.com/v1/chat/completions",
+  };
 
   const LS_KEYS = {
     tmdb: "bingus_tmdb_key",
@@ -51,20 +52,43 @@ const CONFIG = {
   function hasTMDBKey() { return !!getTMDBKey(); }
   function hasLLMKey() { return !!getLLMKey(); }
 
+  // ---- auth style detection ---------------------------------------------
+  // TMDB supports two key formats:
+  //   • a v3 "API Key" — a flat 32-character hex string, sent as the
+  //     ?api_key= query param.
+  //   • a v4 "Read Access Token" — a long JWT that always starts with
+  //     "eyJ" and runs well past 40 characters, sent as a Bearer header.
+  // We detect which one the user pasted purely by length/shape so either
+  // works automatically with no extra configuration.
+  function isV4ReadToken(key) {
+    const trimmed = (key || "").trim();
+    return trimmed.length > 40 || trimmed.startsWith("eyJ");
+  }
+
   // ---- low-level fetch helper ------------------------------------------
   async function tmdbFetch(path, params = {}) {
-    const key = getTMDBKey();
+    const key = (getTMDBKey() || "").trim();
     if (!key) throw new Error("NO_TMDB_KEY");
+    const useBearer = isV4ReadToken(key);
+
     const url = new URL(CONFIG.TMDB_BASE_URL + path);
-    url.searchParams.set("api_key", key);
+    if (!useBearer) url.searchParams.set("api_key", key); // 32-char v3 key
     Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
-    const res = await fetch(url.toString());
+
+    const headers = { Accept: "application/json" };
+    if (useBearer) headers.Authorization = `Bearer ${key}`; // v4 read access token
+
+    const res = await fetch(url.toString(), { headers });
     if (!res.ok) throw new Error(`TMDB_ERROR_${res.status}`);
     return res.json();
   }
 
-  function imageUrl(path, fallbackText) {
-    if (path) return CONFIG.TMDB_IMAGE_BASE + path;
+  // Builds the exact poster URL TMDB expects for any poster_path TMDB
+  // returns: https://image.tmdb.org/t/p/w500${poster_path}. Falls back to
+  // a clean placehold.co card (used only until the onerror handler in
+  // app.js's cinema-ticket placeholder kicks in, or when nothing is found).
+  function imageUrl(posterPath, fallbackText) {
+    if (posterPath) return `${CONFIG.TMDB_IMAGE_BASE}${posterPath}`;
     const label = encodeURIComponent(fallbackText || "Bingus");
     return `https://placehold.co/500x750/15131d/c9b8ff?text=${label}`;
   }
