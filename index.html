@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Bingus! — Movie & TV Trivia</title>
-<meta name="description" content="Bingus! is a cinema-themed trivia quiz for any movie or TV show — pick a featured title or search for anything." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>" />
+<meta name="description" content="Bingus! is a cozy, kawaii cinema trivia quiz for any movie or TV show — pick a featured title or search for anything." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍿</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -17,15 +17,31 @@
   <header class="nav">
     <div class="nav__inner">
       <div class="nav__brand" id="homeLink">
-        <span class="nav__brand-mark">🎬</span>
+        <span class="nav__brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34">
+            <path d="M12 18 L36 18 L33 44 L15 44 Z" fill="#FFFBF5" stroke="#4A3525" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 18 L36 18 L34.5 24 L13.5 24 Z" fill="#FF9B85" stroke="#4A3525" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 24 L17 44" stroke="#E5D5C3" stroke-width="1.5"/>
+            <path d="M24 24 L24.5 44" stroke="#E5D5C3" stroke-width="1.5"/>
+            <path d="M32 24 L31 44" stroke="#E5D5C3" stroke-width="1.5"/>
+            <circle cx="17" cy="14" r="3.2" fill="#FFFBF5" stroke="#4A3525" stroke-width="2"/>
+            <circle cx="24" cy="10" r="3.6" fill="#FFFBF5" stroke="#4A3525" stroke-width="2"/>
+            <circle cx="31" cy="14" r="3" fill="#FFFBF5" stroke="#4A3525" stroke-width="2"/>
+            <path d="M6 10 l1.6 3.4 L11 15 l-3.4 1.6 L6 20 l-1.6-3.4 L1 15 l3.4-1.6 Z" fill="#FFD166"/>
+            <path d="M40 24 l1.1 2.4 L43.5 27.5 l-2.4 1.1 L40 31 l-1.1-2.4 L36.5 27.5 l2.4-1.1 Z" fill="#F7A8B8"/>
+          </svg>
+        </span>
         <span class="nav__brand-text">Bingus<span class="nav__brand-bang">!</span></span>
       </div>
       <div class="nav__actions">
+        <button class="icon-btn" id="statsBtn" title="Stats" aria-label="Stats">
+          <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M5 20h2v-6H5v6zm6 0h2V9h-2v11zm6 0h2V4h-2v16z"/></svg>
+        </button>
         <button class="icon-btn" id="muteToggle" title="Mute sound" aria-label="Toggle sound">
           <svg id="muteIconOn" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
           <svg id="muteIconOff" viewBox="0 0 24 24" width="20" height="20" style="display:none"><path fill="currentColor" d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.42.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.17v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4l-1.88 1.88L12 7.76V4z"/></svg>
         </button>
-        <button class="btn btn--ghost" id="apiSettingsBtn">API Settings</button>
+        <button class="btn btn--ghost" id="apiSettingsBtn">⚙️ API Settings</button>
       </div>
     </div>
   </header>
@@ -41,16 +57,17 @@
         <div class="searchbar" id="searchbar">
           <svg viewBox="0 0 24 24" width="20" height="20" class="searchbar__icon"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
           <input type="text" id="searchInput" placeholder="Try “Inception”, “Breaking Bad Season 4”, “Chainsaw Man”…" autocomplete="off" />
+          <button class="searchbar__btn" id="searchBtn" aria-label="Search" title="Search">Search</button>
           <div class="searchbar__results" id="searchResults" hidden></div>
         </div>
 
         <div class="pills" id="genrePills">
-          <button class="pill pill--active" data-genre="all">All</button>
-          <button class="pill" data-genre="movie">Movies</button>
-          <button class="pill" data-genre="series">TV Shows</button>
-          <button class="pill" data-genre="anime">Anime</button>
-          <button class="pill" data-genre="scifi">Sci-Fi</button>
-          <button class="pill" data-genre="action">Action</button>
+          <button class="pill pill--active" data-genre="all"><svg viewBox="0 0 24 24" width="14" height="14" class="pill__icon"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>All</button>
+          <button class="pill" data-genre="movie"><svg viewBox="0 0 24 24" width="14" height="14" class="pill__icon"><path fill="currentColor" d="M4 4h2l1.5 3H10L8.5 4h2L12 7h2.5L13 4h2l1.5 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm-1 7v7h16v-7z"/></svg>Movies</button>
+          <button class="pill" data-genre="series"><svg viewBox="0 0 24 24" width="14" height="14" class="pill__icon"><path fill="currentColor" d="M21 3H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h7v2H7v2h10v-2h-3v-2h7a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 12H4V5h16z"/></svg>TV Shows</button>
+          <button class="pill" data-genre="anime"><svg viewBox="0 0 24 24" width="14" height="14" class="pill__icon"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h4l-1 3h2l1.5-3h3L17 20h2l-1.5-3H20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/></svg>Anime</button>
+          <button class="pill" data-genre="scifi"><svg viewBox="0 0 24 24" width="14" height="14" class="pill__icon"><path fill="currentColor" d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h6v6h-6z"/></svg>Sci-Fi</button>
+          <button class="pill" data-genre="action"><svg viewBox="0 0 24 24" width="14" height="14" class="pill__icon"><path fill="currentColor" d="M5 3h14v4H5zm1 5h12l-1 13H7z"/></svg>Action</button>
         </div>
       </div>
 
@@ -118,7 +135,10 @@
         <img id="hudPoster" class="quiz-hud__poster" alt="" />
         <div class="quiz-hud__mid">
           <div class="quiz-hud__title" id="hudTitle">Title</div>
-          <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
+          <div class="progress-wrap">
+            <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
+            <div class="progress-checkpoints" id="progressCheckpoints"></div>
+          </div>
           <div class="quiz-hud__progress-text" id="progressText">Question 1 of 10</div>
         </div>
         <div class="quiz-hud__stats">
