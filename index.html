@@ -81,7 +81,11 @@
     <div class="drawer-backdrop" id="configBackdrop" hidden></div>
     <aside class="drawer" id="configDrawer" hidden aria-hidden="true">
       <div class="drawer__header">
-        <img id="configPoster" class="drawer__poster" alt="" />
+        <img id="configPoster" class="drawer__poster" alt="" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;" />
+        <div class="poster-fallback poster-fallback--drawer" id="configPosterFallback" hidden>
+          <span class="poster-fallback__icon">🍿</span>
+          <span class="poster-fallback__title" id="configPosterFallbackTitle"></span>
+        </div>
         <div>
           <div class="drawer__eyebrow" id="configType">Movie</div>
           <h3 id="configTitle">Title</h3>
@@ -132,7 +136,11 @@
     <!-- ===================== GAMEPLAY SCREEN ===================== -->
     <section id="screen-quiz" class="screen screen--quiz" hidden>
       <div class="quiz-hud">
-        <img id="hudPoster" class="quiz-hud__poster" alt="" />
+        <img id="hudPoster" class="quiz-hud__poster" alt="" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;" />
+        <div class="poster-fallback poster-fallback--hud" id="hudPosterFallback" hidden>
+          <span class="poster-fallback__icon">🍿</span>
+          <span class="poster-fallback__title" id="hudPosterFallbackTitle"></span>
+        </div>
         <div class="quiz-hud__mid">
           <div class="quiz-hud__title" id="hudTitle">Title</div>
           <div class="progress-wrap">
