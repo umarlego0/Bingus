@@ -114,6 +114,7 @@
     llmEndpointInput: $("llmEndpointInput"),
 
     toast: $("toast"),
+    quizLoading: $("quizLoading"),
   };
 
   const TIMER_SECONDS = 20;
@@ -545,6 +546,8 @@
     els.startQuizBtn.textContent = "Building quiz…";
 
     let questions;
+    // Show the cat-director loading card only if question generation (TMDB / LLM) is slow
+    const loadingTimer = setTimeout(() => { els.quizLoading.hidden = false; }, 200);
     try {
       questions = await QuizEngine.buildQuiz(state.selectedTitle, state.config);
     } catch (err) {
@@ -552,6 +555,8 @@
       showToast("Couldn't build that quiz — showing a general trivia set instead.");
       questions = await QuizEngine.buildQuiz({ ...state.selectedTitle, source: "manual" }, state.config);
     } finally {
+      clearTimeout(loadingTimer);
+      els.quizLoading.hidden = true;
       els.startQuizBtn.disabled = false;
       els.startQuizBtn.textContent = "Play Quiz";
     }
