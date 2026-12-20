@@ -663,3 +663,77 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; color: var(
 .question-card-row { align-items: flex-start; }
 .director-cat { margin-top: 36px; }
 .card::before, .card::after { top: -14px; width: 30px; height: 24px; }
+
+/* ==========================================================================
+   CAT SPRITES (assets/cats/*.png) — replaces the old inline-SVG cats
+   Decorative only: never intercept clicks, never selectable.
+   ========================================================================== */
+.cat-sprite {
+  user-select: none; -webkit-user-drag: none; pointer-events: none;
+  object-fit: contain; height: auto;
+  filter: drop-shadow(0 4px 6px rgba(74, 53, 37, 0.12));
+}
+
+/* --- navbar mascot (cat-popcorn.png) --- */
+.nav__brand-mark { line-height: 0; }
+.nav__cat { height: 48px; width: auto; display: block; transform-origin: 50% 90%; }
+.nav__brand:hover .nav__cat { animation: cat-wiggle 0.6s ease-in-out; transform: none; }
+.nav__brand:hover .nav__brand-mark { transform: none; }
+@keyframes cat-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-9deg); }
+  45% { transform: rotate(8deg); }
+  70% { transform: rotate(-5deg); }
+}
+
+/* --- search bar topper (cat-sleep.png) --- */
+.searchbar-wrap { position: relative; z-index: 2; }
+.searchbar__sleeping-cat { position: absolute; top: -38px; right: 28px; width: 64px; height: auto; z-index: 3; }
+@media (max-width: 480px) {
+  .searchbar__sleeping-cat { width: 44px; top: -26px; right: 14px; }
+}
+
+/* --- quiz director (cat-director.png): peeks off the card's top-left corner --- */
+.question-card-row { position: relative; display: block; margin-top: 44px; filter: none; }
+.question-card-frame { filter: drop-shadow(0 3px 0 var(--line-strong)) drop-shadow(0 0 1px var(--line-strong)); position: relative; z-index: 1; }
+.director-cat {
+  position: absolute; top: -60px; left: -38px; width: 84px; height: auto; margin: 0;
+  z-index: 3; transform: rotate(-6deg); animation: director-bob 3.2s ease-in-out infinite;
+}
+@keyframes director-bob { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-4deg) translateY(-4px); } }
+@media (max-width: 760px) {
+  .director-cat { display: block; width: 60px; top: -44px; left: -6px; }
+  .question-card-row { margin-top: 34px; }
+}
+.answers, .answer-btn, .feedback, .feedback .btn { position: relative; z-index: 2; }
+
+/* --- results (cat-3d.png): top-center of the ticket --- */
+.screen--results { filter: none; }
+.results-frame { filter: drop-shadow(0 3px 0 var(--line-strong)) drop-shadow(0 0 1px var(--line-strong)); position: relative; z-index: 1; }
+.results-cat { display: block; position: relative; z-index: 3; height: 120px; width: auto; margin: 0 auto -46px; }
+.results-card { padding-top: 54px; }
+
+/* --- featured section corner accent (cat-3d.png), desktop only --- */
+.section-head { align-items: flex-end; }
+.featured-cat { height: 64px; width: auto; margin: 0 8px -6px 0; transform: rotate(5deg); }
+@media (max-width: 899px) { .featured-cat { display: none; } }
+
+/* --- loading indicator (cat-director.png) --- */
+.quiz-loading {
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  background: rgba(253, 246, 236, 0.88); backdrop-filter: blur(3px);
+}
+.quiz-loading__cat { width: 120px; height: auto; animation: director-hop 0.9s ease-in-out infinite; }
+.quiz-loading p { margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--ink-1); }
+@keyframes director-hop { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+
+/* sprite polish */
+.hero__sub { margin-bottom: 46px; }
+.results-card { padding-top: 64px; }
+.nav__actions .btn { white-space: nowrap; }
+@media (max-width: 480px) {
+  .nav__actions .btn { padding: 9px 12px; font-size: 13px; }
+  .nav__actions { gap: 8px; }
+  .nav__brand-text { font-size: 19px; }
+}
