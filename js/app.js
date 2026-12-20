@@ -80,6 +80,7 @@
     hudTitle: $("hudTitle"),
     progressBar: $("progressBar"),
     progressCheckpoints: $("progressCheckpoints"),
+    progressPaw: $("progressPaw"),
     progressText: $("progressText"),
     scoreValue: $("scoreValue"),
     streakBadge: $("streakBadge"),
@@ -141,12 +142,34 @@
       osc.start(c.currentTime + delay);
       osc.stop(c.currentTime + delay + duration + 0.02);
     }
+    // A tiny pitch-glide "meow" — a sine sweeping from startFreq up (or down)
+    // to endFreq, used for the cat-themed correct/wrong/mute sound easter eggs.
+    function meow(startFreq, endFreq, duration, gainPeak = 0.07, delay = 0) {
+      if (state.muted) return;
+      const c = ensureCtx();
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(startFreq, c.currentTime + delay);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, c.currentTime + delay + duration * 0.55);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(60, startFreq * 0.85), c.currentTime + delay + duration);
+      gain.gain.setValueAtTime(0, c.currentTime + delay);
+      gain.gain.linearRampToValueAtTime(gainPeak, c.currentTime + delay + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + delay + duration);
+      osc.connect(gain).connect(c.destination);
+      osc.start(c.currentTime + delay);
+      osc.stop(c.currentTime + delay + duration + 0.02);
+    }
     return {
-      correct() { tone(660, 0.12, "sine", 0.09); tone(990, 0.18, "sine", 0.07, 0.07); },
-      wrong() { tone(180, 0.28, "sawtooth", 0.07); },
+      correct() { tone(880, 0.07, "sine", 0.05); meow(620, 1040, 0.16, 0.06, 0.05); },
+      wrong() { meow(420, 230, 0.26, 0.06); },
       tick() { tone(1000, 0.04, "square", 0.02); },
       select() { tone(420, 0.05, "triangle", 0.05); },
-      finish() { tone(523, 0.12, "sine", 0.08); tone(659, 0.12, "sine", 0.08, 0.1); tone(784, 0.2, "sine", 0.08, 0.2); },
+      finish() { tone(523, 0.12, "sine", 0.08); tone(659, 0.12, "sine", 0.08, 0.1); tone(784, 0.2, "sine", 0.08, 0.2); meow(700, 1200, 0.22, 0.05, 0.28); },
+      // "kitty pop" — a bright double-chirp played when a streak multiplier kicks in
+      streak() { tone(900, 0.06, "square", 0.045); meow(760, 1280, 0.14, 0.05, 0.05); },
+      // confirmation chirp played when sound is turned back on
+      unmute() { meow(500, 820, 0.14, 0.06); },
     };
   })();
 
@@ -199,7 +222,7 @@
         title.title
       )} poster" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;" />
           <div class="poster-fallback poster-fallback--card" hidden>
-            <span class="poster-fallback__icon">🍿</span>
+            <span class="poster-fallback__icon">🐱</span>
             <span class="poster-fallback__title">${escapeHtml(title.title)}</span>
           </div>
           <span class="card__badge card__badge--${title.type}">${title.type === "series" ? "Series" : "Movie"}</span>
@@ -361,7 +384,7 @@
       row.innerHTML = `
         <img src="${m.poster}" alt="" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;" />
         <div class="poster-fallback poster-fallback--thumb" hidden title="${escapeHtml(m.title)}">
-          <span class="poster-fallback__icon">🍿</span>
+          <span class="poster-fallback__icon">🐱</span>
         </div>
         <div class="search-result__meta">
           <span class="search-result__title">${escapeHtml(m.title)}</span>
@@ -584,7 +607,7 @@
       const btn = document.createElement("button");
       btn.className = "answer-btn";
       btn.dataset.index = i;
-      btn.innerHTML = `<span class="answer-btn__key">${keys[i]}</span><span>${escapeHtml(opt)}</span>`;
+      btn.innerHTML = `<span class="answer-btn__key">${keys[i]}</span><span class="answer-btn__text">${escapeHtml(opt)}</span><span class="answer-btn__paw" aria-hidden="true">🐾</span>`;
       btn.addEventListener("click", () => handleAnswer(i));
       els.answersWrap.appendChild(btn);
     });
@@ -640,6 +663,7 @@
 
     buttons.forEach((btn, i) => {
       btn.disabled = true;
+      if (i === selectedIndex) btn.classList.add("answer-btn--picked"); // lights up the tiny paw print
       if (i === q.answer) btn.classList.add("answer-btn--correct");
       else if (i === selectedIndex) btn.classList.add("answer-btn--wrong");
       else btn.classList.add("answer-btn--dim");
@@ -658,6 +682,8 @@
       });
       state.quiz.score += pointsInfo.total;
       Sound.correct();
+      // streak milestones (2x and 3x multiplier kicks in) get an extra kitty pop
+      if (state.quiz.streak === 2 || state.quiz.streak === 4) setTimeout(() => Sound.streak(), 260);
     } else {
       state.quiz.streak = 0;
       Sound.wrong();
@@ -781,8 +807,12 @@
 
   function copyShareableResult() {
     const total = state.quiz.questions.length;
-    const grid = state.quiz.log.map((e) => (e.isCorrect ? "🟩" : "🟥")).join("");
-    const text = `Bingus! 🎬 ${state.selectedTitle.title}\nScore: ${state.quiz.score} · ${state.quiz.correctCount}/${total} correct · Best streak ${state.quiz.maxStreak}x\n${grid}`;
+    // Cat-themed Wordle grid: 🐾 = nailed it, 🐱 = missed it.
+    // Bonus flourishes: ✨ for a 3+ streak, 🐟 for an Oscar Winner (85%+) run.
+    const accuracy = total ? Math.round((state.quiz.correctCount / total) * 100) : 0;
+    const grid = state.quiz.log.map((e) => (e.isCorrect ? "🐾" : "🐱")).join("");
+    const flair = `${state.quiz.maxStreak >= 3 ? " ✨" : ""}${accuracy >= 85 ? " 🐟" : ""}`;
+    const text = `Bingus! 🐱 ${state.selectedTitle.title}\nScore: ${state.quiz.score} · ${state.quiz.correctCount}/${total} correct · Best streak ${state.quiz.maxStreak}x\n${grid}${flair}`;
     navigator.clipboard
       .writeText(text)
       .then(() => showToast("Copied your result to the clipboard!"))
@@ -837,6 +867,7 @@
       state.muted = !state.muted;
       localStorage.setItem("bingus_muted", String(state.muted));
       applyMuteIcon();
+      if (!state.muted) Sound.unmute(); // happy little mew when sound comes back on
     });
   }
 
@@ -866,18 +897,24 @@
   function buildProgressCheckpoints(total) {
     els.progressCheckpoints.innerHTML = "";
     for (let i = 0; i < total; i++) {
-      const star = document.createElement("span");
-      star.className = "checkpoint";
-      star.innerHTML = "★";
-      els.progressCheckpoints.appendChild(star);
+      const mark = document.createElement("span");
+      const isLast = i === total - 1;
+      // paw-print stepping stones along the yarn trail, ending in a golden fish-star badge
+      mark.className = "checkpoint" + (isLast ? " checkpoint--goal" : "");
+      mark.textContent = isLast ? "🐟" : "•";
+      els.progressCheckpoints.appendChild(mark);
     }
     updateProgressCheckpoints(0);
   }
   function updateProgressCheckpoints(currentIndex) {
-    [...els.progressCheckpoints.children].forEach((star, i) => {
-      star.classList.toggle("checkpoint--active", i < currentIndex);
-      star.classList.toggle("checkpoint--current", i === currentIndex);
+    [...els.progressCheckpoints.children].forEach((mark, i) => {
+      mark.classList.toggle("checkpoint--active", i < currentIndex);
+      mark.classList.toggle("checkpoint--current", i === currentIndex);
     });
+    // slide the little paw badge along the trail toward the fish
+    const total = els.progressCheckpoints.children.length || 1;
+    const pct = Math.min(100, (currentIndex / total) * 100);
+    els.progressPaw.style.left = `${pct}%`;
   }
 
   function escapeHtml(str) {
